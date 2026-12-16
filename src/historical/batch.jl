@@ -40,7 +40,8 @@ function submit_job(c::Historical;
                     split_symbols::Union{Nothing,Bool} = nothing,
                     packaging::Union{Nothing,Packaging.T,AbstractString} = nothing,
                     delivery::Union{Nothing,Delivery.T,AbstractString} = nothing,
-                    limit::Union{Nothing,Integer} = nothing)
+                    limit::Union{Nothing,Integer} = nothing,
+                    stat_type::Union{Nothing,AbstractString,Integer} = nothing)
     enc_v = encoding isa Encoding.T ? encoding_str(encoding) : String(encoding)
     cmp_v = compression isa Compression.T ? compression_str(compression) : String(compression)
     sdur  = split_duration isa SplitDuration.T ? lowercase(String(Symbol(split_duration))) :
@@ -66,6 +67,7 @@ function submit_job(c::Historical;
         packaging      = pkg,
         delivery       = dlv,
         limit          = limit,
+        stat_type      = stat_type,
     ))
     for (i, (k, v)) in enumerate(body_pairs)
         k == "end_" && (body_pairs[i] = "end" => v)

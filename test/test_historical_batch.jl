@@ -143,3 +143,16 @@ using HTTP
         @test job["cost_usd"] == 0.5
     end
 end
+
+@testset "Coinlake batch statistic filter" begin
+    captured = Ref("")
+    c = Historical("test-key"; gateway="https://hist.test",
+        dispatcher=(m,u,h,b; kw...) -> begin
+            captured[] = String(copy(b))
+            HTTP.Response(200; body = "{\"id\":\"job\"}")
+        end)
+    submit_job(c; dataset="BFU.ARCHIVE", symbols=["BTCUSDT"],
+               schema=Schema.STATISTICS, start_dt="2025-01-01",
+               end_dt="2025-01-02", stat_type="funding_rate")
+    @test occursin("stat_type=funding_rate", captured[])
+end

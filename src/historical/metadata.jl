@@ -104,7 +104,8 @@ function get_record_count(c::Historical;
                           start_dt,
                           end_dt = nothing,
                           stype_in::SType.T = SType.RAW_SYMBOL,
-                          limit::Union{Nothing,Integer} = nothing)
+                          limit::Union{Nothing,Integer} = nothing,
+                          stat_type::Union{Nothing,AbstractString,Integer} = nothing)
     qpairs = _clean_params((
         dataset  = String(dataset),
         symbols  = symbols_str(symbols),
@@ -113,6 +114,7 @@ function get_record_count(c::Historical;
         start    = ts_str(start_dt),
         end_     = ts_str(end_dt),
         limit    = limit,
+        stat_type = stat_type,
     ))
     for (i, (k, v)) in enumerate(qpairs)
         k == "end_" && (qpairs[i] = "end" => v)
@@ -136,7 +138,8 @@ function get_billable_size(c::Historical;
                            start_dt,
                            end_dt = nothing,
                            stype_in::SType.T = SType.RAW_SYMBOL,
-                           limit::Union{Nothing,Integer} = nothing)
+                           limit::Union{Nothing,Integer} = nothing,
+                          stat_type::Union{Nothing,AbstractString,Integer} = nothing)
     qpairs = _clean_params((
         dataset  = String(dataset),
         symbols  = symbols_str(symbols),
@@ -145,6 +148,7 @@ function get_billable_size(c::Historical;
         start    = ts_str(start_dt),
         end_     = ts_str(end_dt),
         limit    = limit,
+        stat_type = stat_type,
     ))
     for (i, (k, v)) in enumerate(qpairs)
         k == "end_" && (qpairs[i] = "end" => v)
@@ -169,7 +173,8 @@ function get_cost(c::Historical;
                   end_dt = nothing,
                   mode::Union{Nothing,FeedMode.T,AbstractString} = nothing,
                   stype_in::SType.T = SType.RAW_SYMBOL,
-                  limit::Union{Nothing,Integer} = nothing)
+                  limit::Union{Nothing,Integer} = nothing,
+                          stat_type::Union{Nothing,AbstractString,Integer} = nothing)
     mode_v = mode isa FeedMode.T ? lowercase(String(Symbol(mode))) :
              mode isa AbstractString ? String(mode) : nothing
     qpairs = _clean_params((
@@ -181,6 +186,7 @@ function get_cost(c::Historical;
         end_     = ts_str(end_dt),
         mode     = mode_v,
         limit    = limit,
+        stat_type = stat_type,
     ))
     for (i, (k, v)) in enumerate(qpairs)
         k == "end_" && (qpairs[i] = "end" => v)

@@ -71,3 +71,10 @@ Live-network smoke tests are gated behind `DATABENTO_LIVE_TESTS=1`. See
 ## License
 
 MIT.
+
+## Coinlake extensions
+
+The historical metadata methods `get_record_count`, `get_billable_size`,
+and `get_cost`, and `submit_job`, accept `stat_type` for Coinlake
+statistics. Pass `stat_type="funding_rate"` or `stat_type=20001` to quote
+and request funding records alone. Omit it for the standard API behavior.

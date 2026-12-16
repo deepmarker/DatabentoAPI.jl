@@ -57,3 +57,18 @@ end
         @test result["cost"] == 1.23
     end
 end
+
+@testset "Coinlake statistic filter" begin
+    calls = Ref(0)
+    c = _mock_historical((m, u, h, b; kw...) -> begin
+        query = Dict(get(kw, :query, []))
+        calls[] += 1
+        @test query["stat_type"] == (calls[] == 1 ? "funding_rate" : "20001")
+        HTTP.Response(200; body = "1")
+    end)
+    args = (dataset="BFU.ARCHIVE", symbols=["BTCUSDT"], schema=Schema.STATISTICS,
+            start_dt="2025-01-01", end_dt="2025-01-02")
+    get_cost(c; args..., stat_type="funding_rate")
+    get_record_count(c; args..., stat_type=20001)
+    get_billable_size(c; args..., stat_type=20001)
+end
